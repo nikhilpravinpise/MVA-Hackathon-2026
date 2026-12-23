@@ -5,6 +5,9 @@ nav_order: 1
 
 # MVA Hackathon 2026 - documentation
 
+> **3rd place, Track 2 (drug repurposing)** -
+> [official results](https://huggingface.co/spaces/SageBio/rare-disease-real-kid-mva-hackathon-2026/discussions/37), announced 18 December 2026.
+
 One child's genome -> a verified causal call -> a ranked, testable
 approved-drug portfolio, plus the open engine that produced it.
 
@@ -15,7 +18,7 @@ approved-drug portfolio, plus the open engine that produced it.
 
 ## The short tour
 
-1. **[Track 2 report](track2_report.md)** - the judged artifact, generated
+1. **[Track 2 report](track2_report.md)** - the 3rd-place submission, generated
    entirely from committed evidence JSON.
 2. **[How the portfolio was chosen](track2/candidates.md)** - lead dossiers,
    the rejected table, the literature screen log.
@@ -39,5 +42,6 @@ python tools/verify_citations.py --offline --coverage-strict
 python tools/audit_freshness.py
 ```
 
-The full suite replays on a bare clone - patient data is never committed,
-and every check above runs in CI on each push to `main`.
+The suite runs on a bare clone (checks that need local artifacts are
+skipped), patient data is never committed, and every check above runs in CI
+on each push to `main`.

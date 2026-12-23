@@ -10,25 +10,31 @@
 ![Rescue, Remove, Intercept - a testable approved-drug portfolio for BUB1B
 mosaic variegated aneuploidy, and the open engine that built it](docs/assets/title.png)
 
+> **Result: 3rd place, Track 2 (drug repurposing)** out of 113 submissions.
+> The organizers cited a reusable, gene-agnostic pipeline, testing on unrelated
+> rare diseases, pediatric safety notes and a plain-language guide for families
+> ([official results](https://huggingface.co/spaces/SageBio/rare-disease-real-kid-mva-hackathon-2026/discussions/37), announced 18 December 2026).
+
 One child's genome -> a verified causal call -> a ranked, testable
 approved-drug portfolio, plus the open engine that produced it. Every
 number in both reports is regenerated from committed artifacts, every
-citation is resolved live and retraction-checked, and the whole suite
-(576 tests) replays on a bare clone with no patient data.
+citation is resolved live and retraction-checked, and the suite of
+576 tests runs on a bare clone with no patient data (checks that need local
+artifacts are skipped).
 
 ## Results at a glance
 
 | | Track 1 - variant prioritization | Track 2 - drug repurposing |
 |---|---|---|
-| Deliverable | Submission CSV + report | 4-lead tested portfolio + ~10,800-word report + 179 s pitch video |
+| Deliverable | Submission CSV + report | 4-lead testable portfolio + ~10,800-word report + 179 s pitch video |
 | Headline | **100.0 / 1.000** on the vendored official scorer, rank 1, verified on the public leaderboard | **recall@10 = 0.56** on a blind 9-gene benchmark run from the same code |
-| Honesty | No leaked variant used as truth; answer-blind funnel | 37 mechanism-opposed drugs excluded *and listed*; engine misses named, not hidden |
-| Verification | 60-fixture oracle battery; deterministic reruns | 137/137 citations resolve live, retraction-checked; strict gate: 0 uncovered claims |
-| Patient data | Never leaves `data/` (gitignored, retention-manifested) | none used |
+| Honesty | Answer-aware build under a disclosed leak firewall; no leaked value enters scoring | 37 mechanism-opposed drugs excluded *and listed*; engine misses named, not hidden |
+| Verification | 60-fixture oracle battery; deterministic reruns | 139/139 citations resolve live, retraction-checked; strict gate: 0 uncovered claims |
+| Patient data | Never committed; processed locally and on Modal; workspace copies removed 2026-10-28, no Modal volumes remain | none used |
 
-## Start here (judges)
+## Start here
 
-- **Track 2 report** (the judged artifact): [`nikhilpise_track2_report.md`](nikhilpise_track2_report.md)
+- **Track 2 report** (the 3rd-place submission): [`nikhilpise_track2_report.md`](nikhilpise_track2_report.md)
 - **3-minute pitch video** (YouTube, unlisted): <https://youtu.be/YD2dIVnmMME>
 - **PDF + captions + video file**: the [`track2-submission` release](https://github.com/nikhilpravinpise/MVA-Hackathon-2026/releases/tag/track2-submission)
 - **Plain-language summary for families**: [`docs/track2/FAMILY_SUMMARY.md`](docs/track2/FAMILY_SUMMARY.md)
@@ -51,7 +57,7 @@ citation is resolved live and retraction-checked, and the whole suite
 | Path | What |
 |---|---|
 | `src/` | funnel modules (vcf, triage, genes, pheno, prioritize, phasing, reads, sf_scan, acmg, submit, vcf_qc, synth) |
-| `tests/` | oracle parity, CSV contract, adversarial bytes, funnel unit, e2e gates, freshness pins, plus the Track-2 suites (mechanism, engine, direction layer, PRISM/ESM, citation gate, report + PDF generators, video builder) - 540+ tests |
+| `tests/` | oracle parity, CSV contract, adversarial bytes, funnel unit, e2e gates, freshness pins, plus the Track-2 suites (mechanism, engine, direction layer, PRISM/ESM, citation gate, report + PDF generators, video builder) - 576 tests |
 | `tools/` | runners: audit_scorer_fixtures, audit_freshness, check_citations, check_discussions, fetch_public_vcfs, fetch_refs, fetch_big, genes_to_disease_json, normalize_contigs, run_pipeline, run_track1, run_sensitivity, make_report, make_figures, make_arm_a_csv, public_release_check, run_eda, extract_hpo, run_fastqc, run_phasing, run_vep, run_exomiser, compare_arms, run_realign, run_cnv, build_real_spike, revel_to_vcf, gnomad_split, modal_app |
 | `scorer/` | vendored `evaluation.py` - the official scorer oracle (see `scorer/NOTICE.md`) |
 | `config/` | frozen `pipeline.yaml` + `acmg_sf_v33.json` |
@@ -87,8 +93,8 @@ make all         # refs -> cases -> track1 -> report end to end
 ```
 
 `tools/run_track1.py --case <dir>` runs the identical flow on the patient
-bundle once gated access lands (`data/`); everything below is already
-green on synthetic + public stand-ins:
+bundle placed in `data/` (gated access required); the checks below run
+on synthetic + public stand-ins:
 
 - synthetic spike-in: compound-het pair recovered **rank 1**, in-trans
 - negative control: **0 hypotheses** emitted (no hallucinated calls)
@@ -105,7 +111,7 @@ row; chrom is case-sensitive (`chr15` yes, `CHR15`/`15` no); epcr in (0,1];
 fail the file. `src/submit.py` satisfies all of it; the test suite replays
 60 adversarial fixtures plus a mutation audit through the vendored oracle.
 
-Patient data never leaves `data/`; no variant from any leaked Space is used
+Patient data was never committed; no variant from any leaked Space is used
 as ground truth - the pipeline output is the submission.
 
 ## Track 2 - drug repurposing

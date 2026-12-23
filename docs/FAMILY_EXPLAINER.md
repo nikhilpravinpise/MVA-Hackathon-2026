@@ -51,6 +51,10 @@ of a real child with MVA and asked: can you find the two spelling
 changes (variants) in the child's DNA that explain the condition -
 without being told the answer?
 
+In our case a likely answer could already be guessed from public
+information before we built the pipeline. No leaked value was used in
+scoring, and the [Track 1 report](report.md) says so.
+
 A genome has about 3 billion letters and roughly 4-5 million places
 where one person's sequence differs from the reference. The task is a
 needle-in-a-haystack problem: from millions of candidate differences,

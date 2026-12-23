@@ -62,7 +62,7 @@ listed with its prep state. Verified server-side, not self-reported:
 |---|---|---|
 | GRCh38 no-alt reference | DONE | fetched + used by bwa realign (env/ref deleted post-run; record in runbook) |
 | PGT/PID parse + chaining | DONE | `src/phasing.py`; neither BUB1B site carries PGT/PID (elsewhere 770,458 records do) -> read-level is the only evidence |
-| bwa re-align sorted BAM | DONE | `mva-data:realign` (volume now deleted; `realign/region.sam` retained) |
+| bwa re-align sorted BAM | DONE | `mva-data:realign` (volume now deleted; `realign/region.sam` removed 2026-10-28) |
 | DeepVariant locus recall | DONE | both sites 0/1 PASS (GQ42/35), `deepvariant/dv_findings.json` |
 | mosdepth locus + genome | DONE | 45.26x locus, 42.08x WGS (report section 2a + figure) |
 | second phase call (WhatsHap) | DONE | 15 phase blocks, neither site joins -> honest `unknown` (report section 4) |
@@ -131,7 +131,7 @@ live Space, organizer threads), not against this repo's own claims.
    `python tools/public_release_check.py`, A7 is resolved
    (the two non-causal loci are redacted, see above), re-check thread #20 for an IRB ruling on
    incidental findings (this repo has 0 secondary findings), then flip.
-3. **Deletion**: email within 30 days of close (by 2026-11-23, window
+3. **Deletion** (done 2026-10-28, see `docs/runtime_log.md`): email within 30 days of close (by 2026-11-23, window
    closes 2026-11-24); drafts and runbook are staged. Local `data/` (~80 GB)
    and `results/` (~11 GB) are the remaining patient-derived footprint; Modal
    is already empty.
