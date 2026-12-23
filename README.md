@@ -93,8 +93,8 @@ make all         # refs -> cases -> track1 -> report end to end
 ```
 
 `tools/run_track1.py --case <dir>` runs the identical flow on the patient
-bundle once gated access lands (`data/`); everything below is already
-green on synthetic + public stand-ins:
+bundle placed in `data/` (gated access required); the checks below run
+on synthetic + public stand-ins:
 
 - synthetic spike-in: compound-het pair recovered **rank 1**, in-trans
 - negative control: **0 hypotheses** emitted (no hallucinated calls)

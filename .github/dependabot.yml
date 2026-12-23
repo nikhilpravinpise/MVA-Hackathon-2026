@@ -2,6 +2,10 @@ version: 2
 updates:
   - package-ecosystem: pip
     directory: "/"
+    # hackathon-app/ is a verbatim copy of the organizers' app (see its
+    # PROVENANCE.md); updating its pins would break that provenance.
+    exclude-paths:
+      - "hackathon-app/**"
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
