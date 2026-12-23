@@ -42,5 +42,6 @@ python tools/verify_citations.py --offline --coverage-strict
 python tools/audit_freshness.py
 ```
 
-The full suite replays on a bare clone - patient data is never committed,
-and every check above runs in CI on each push to `main`.
+The suite runs on a bare clone (checks that need local artifacts are
+skipped), patient data is never committed, and every check above runs in CI
+on each push to `main`.

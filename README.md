@@ -18,18 +18,19 @@ mosaic variegated aneuploidy, and the open engine that built it](docs/assets/tit
 One child's genome -> a verified causal call -> a ranked, testable
 approved-drug portfolio, plus the open engine that produced it. Every
 number in both reports is regenerated from committed artifacts, every
-citation is resolved live and retraction-checked, and the whole suite
-(576 tests) replays on a bare clone with no patient data.
+citation is resolved live and retraction-checked, and the suite of
+576 tests runs on a bare clone with no patient data (checks that need local
+artifacts are skipped).
 
 ## Results at a glance
 
 | | Track 1 - variant prioritization | Track 2 - drug repurposing |
 |---|---|---|
-| Deliverable | Submission CSV + report | 4-lead tested portfolio + ~10,800-word report + 179 s pitch video |
+| Deliverable | Submission CSV + report | 4-lead testable portfolio + ~10,800-word report + 179 s pitch video |
 | Headline | **100.0 / 1.000** on the vendored official scorer, rank 1, verified on the public leaderboard | **recall@10 = 0.56** on a blind 9-gene benchmark run from the same code |
-| Honesty | No leaked variant used as truth; answer-blind funnel | 37 mechanism-opposed drugs excluded *and listed*; engine misses named, not hidden |
-| Verification | 60-fixture oracle battery; deterministic reruns | 137/137 citations resolve live, retraction-checked; strict gate: 0 uncovered claims |
-| Patient data | Never leaves `data/` (gitignored, retention-manifested) | none used |
+| Honesty | Answer-aware build under a disclosed leak firewall; no leaked value enters scoring | 37 mechanism-opposed drugs excluded *and listed*; engine misses named, not hidden |
+| Verification | 60-fixture oracle battery; deterministic reruns | 139/139 citations resolve live, retraction-checked; strict gate: 0 uncovered claims |
+| Patient data | Never committed; processed locally and on Modal, workspace copies and Modal volumes deleted 2026-10-28 | none used |
 
 ## Start here
 
@@ -110,7 +111,7 @@ row; chrom is case-sensitive (`chr15` yes, `CHR15`/`15` no); epcr in (0,1];
 fail the file. `src/submit.py` satisfies all of it; the test suite replays
 60 adversarial fixtures plus a mutation audit through the vendored oracle.
 
-Patient data never leaves `data/`; no variant from any leaked Space is used
+Patient data was never committed; no variant from any leaked Space is used
 as ground truth - the pipeline output is the submission.
 
 ## Track 2 - drug repurposing
