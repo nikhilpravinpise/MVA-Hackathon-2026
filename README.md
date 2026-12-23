@@ -30,7 +30,7 @@ artifacts are skipped).
 | Headline | **100.0 / 1.000** on the vendored official scorer, rank 1, verified on the public leaderboard | **recall@10 = 0.56** on a blind 9-gene benchmark run from the same code |
 | Honesty | Answer-aware build under a disclosed leak firewall; no leaked value enters scoring | 37 mechanism-opposed drugs excluded *and listed*; engine misses named, not hidden |
 | Verification | 60-fixture oracle battery; deterministic reruns | 139/139 citations resolve live, retraction-checked; strict gate: 0 uncovered claims |
-| Patient data | Never committed; processed locally and on Modal, workspace copies and Modal volumes deleted 2026-10-28 | none used |
+| Patient data | Never committed; processed locally and on Modal; workspace copies removed 2026-10-28, no Modal volumes remain | none used |
 
 ## Start here
 
@@ -57,7 +57,7 @@ artifacts are skipped).
 | Path | What |
 |---|---|
 | `src/` | funnel modules (vcf, triage, genes, pheno, prioritize, phasing, reads, sf_scan, acmg, submit, vcf_qc, synth) |
-| `tests/` | oracle parity, CSV contract, adversarial bytes, funnel unit, e2e gates, freshness pins, plus the Track-2 suites (mechanism, engine, direction layer, PRISM/ESM, citation gate, report + PDF generators, video builder) - 540+ tests |
+| `tests/` | oracle parity, CSV contract, adversarial bytes, funnel unit, e2e gates, freshness pins, plus the Track-2 suites (mechanism, engine, direction layer, PRISM/ESM, citation gate, report + PDF generators, video builder) - 576 tests |
 | `tools/` | runners: audit_scorer_fixtures, audit_freshness, check_citations, check_discussions, fetch_public_vcfs, fetch_refs, fetch_big, genes_to_disease_json, normalize_contigs, run_pipeline, run_track1, run_sensitivity, make_report, make_figures, make_arm_a_csv, public_release_check, run_eda, extract_hpo, run_fastqc, run_phasing, run_vep, run_exomiser, compare_arms, run_realign, run_cnv, build_real_spike, revel_to_vcf, gnomad_split, modal_app |
 | `scorer/` | vendored `evaluation.py` - the official scorer oracle (see `scorer/NOTICE.md`) |
 | `config/` | frozen `pipeline.yaml` + `acmg_sf_v33.json` |

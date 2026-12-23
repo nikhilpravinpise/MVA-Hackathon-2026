@@ -15,6 +15,10 @@ green: emitted=1, epcr=0.0749 (rank 7). `main` even with origin.
 Remaining externals: attestation-text archival, discussions-watch,
 post-deadline repo-public flip + deletion runbook.)*
 
+**Update 2026-10-28:** the repository is public and the post-deadline
+deletion has been executed (`docs/runtime_log.md`). Later sections are the
+earlier record.
+
 Legend: **DONE** = implemented + test-verified. **EXTERNAL** = requires
 operator/credential action outside this repo (patient data, accounts,
 uploads). Nothing is marked done that was only planned.

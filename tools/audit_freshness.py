@@ -435,8 +435,13 @@ def check_figures_deterministic(out: Out):
     committed copies (a stale figure = a report that lies)."""
     if needs_artifacts("figures-deterministic", out):
         return
+    sam = "results/track1_patient_modal/realign/region.sam"
+    if not (REPO / sam).is_file():
+        out.warn("figures-deterministic",
+                 f"skipped: {sam} absent (patient data deleted 2026-10-28)")
+        return
     args = [PY, "tools/make_figures.py",
-            "--sam", "results/track1_patient_modal/realign/region.sam",
+            "--sam", sam,
             "--allele-balance", f"{ARMS}/allele_balance.json",
             "--funnel-counts", f"{RUN}/funnel/funnel_counts.json",
             "--mosdepth-dist",
