@@ -10,6 +10,11 @@
 ![Rescue, Remove, Intercept - a testable approved-drug portfolio for BUB1B
 mosaic variegated aneuploidy, and the open engine that built it](docs/assets/title.png)
 
+> **Result: 3rd place, Track 2 (drug repurposing)** out of 113 submissions.
+> The organizers cited a reusable, gene-agnostic pipeline, testing on unrelated
+> rare diseases, pediatric safety notes and a plain-language guide for families
+> ([official results](https://huggingface.co/spaces/SageBio/rare-disease-real-kid-mva-hackathon-2026/discussions/37), announced 18 December 2026).
+
 One child's genome -> a verified causal call -> a ranked, testable
 approved-drug portfolio, plus the open engine that produced it. Every
 number in both reports is regenerated from committed artifacts, every
@@ -26,9 +31,9 @@ citation is resolved live and retraction-checked, and the whole suite
 | Verification | 60-fixture oracle battery; deterministic reruns | 137/137 citations resolve live, retraction-checked; strict gate: 0 uncovered claims |
 | Patient data | Never leaves `data/` (gitignored, retention-manifested) | none used |
 
-## Start here (judges)
+## Start here
 
-- **Track 2 report** (the judged artifact): [`nikhilpise_track2_report.md`](nikhilpise_track2_report.md)
+- **Track 2 report** (the 3rd-place submission): [`nikhilpise_track2_report.md`](nikhilpise_track2_report.md)
 - **3-minute pitch video** (YouTube, unlisted): <https://youtu.be/YD2dIVnmMME>
 - **PDF + captions + video file**: the [`track2-submission` release](https://github.com/nikhilpravinpise/MVA-Hackathon-2026/releases/tag/track2-submission)
 - **Plain-language summary for families**: [`docs/track2/FAMILY_SUMMARY.md`](docs/track2/FAMILY_SUMMARY.md)

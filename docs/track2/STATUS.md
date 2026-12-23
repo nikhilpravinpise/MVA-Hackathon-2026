@@ -5,6 +5,9 @@ parent: Track 2
 ---
 # Track 2 - where we are
 
+**Outcome (18 December 2026): 3rd place** ([official results](https://huggingface.co/spaces/SageBio/rare-disease-real-kid-mva-hackathon-2026/discussions/37)).
+The notes below are the pre-results record.
+
 Build complete and merged to `main` (PR #4, lanes L1-L16); refreshed
 2026-10-21. Submissions close **2026-10-24 23:59 UTC**; judging now runs to Dec 17 and winners are announced Dec 18
 (discussion #26, `docs/track2/rules_refresh.md`).
